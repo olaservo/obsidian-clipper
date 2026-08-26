@@ -143,6 +143,12 @@ Converts strings and arrays into [text fragment](https://developer.mozilla.org/e
 - `highlights|fragment_link` returns `Highlight content [link](text-fragment-url)`
 - `highlights|fragment_link:"custom title"` returns `Highlight content [custom title](text-fragment-url)`
 
+### `paragraph_link`
+
+`paragraph_link` appends a text fragment link to each paragraph of Markdown content, using the first five and last five words of the paragraph as the anchor. Headings, images, tables, code, blockquotes, and paragraphs under eight words are left unchanged. Useful for keeping a source pointer on every block when notes are later split into chunks.
+
+- `content|paragraph_link` returns each paragraph followed by `[source](page-url#:~:text=...)`
+- `content|paragraph_link:"custom title"` uses `custom title` as the link text
 ### `image` 
 
 Converts strings, arrays, or objects into Markdown image syntax.

@@ -13,6 +13,7 @@ import { decode_uri } from './filters/decode_uri';
 import { first } from './filters/first';
 import { footnote } from './filters/footnote';
 import { fragment_link } from './filters/fragment_link';
+import { paragraph_link } from './filters/paragraph_link';
 import { html_to_json } from './filters/html_to_json';
 import { image } from './filters/image';
 import { join } from './filters/join';
@@ -90,6 +91,7 @@ export const filterMetadata: Record<string, FilterMetadata> = {
 	first: {},
 	footnote: {},
 	fragment_link: {},
+	paragraph_link: {},
 	html_to_json: {},
 	image: {},
 	join: { example: 'join:", "' },
@@ -143,6 +145,7 @@ export const filters: { [key: string]: FilterFunction } = {
 	first,
 	footnote,
 	fragment_link,
+	paragraph_link,
 	html_to_json,
 	image,
 	join,
@@ -278,7 +281,7 @@ export function applyFilterDirect(
 	}
 
 	// Special case for fragment_link filter: append currentUrl
-	if (filterName === 'fragment_link' && currentUrl) {
+	if ((filterName === 'fragment_link' || filterName === 'paragraph_link') && currentUrl) {
 		params.push(currentUrl);
 	}
 
@@ -337,7 +340,7 @@ export function applyFilters(value: string | any[], filterString: string, curren
 				}
 
 				// Special case for fragment filter: use currentUrl if no params provided
-				if (name === 'fragment_link' && currentUrl) {
+				if ((name === 'fragment_link' || name === 'paragraph_link') && currentUrl) {
 					params.push(currentUrl);
 				}
 
