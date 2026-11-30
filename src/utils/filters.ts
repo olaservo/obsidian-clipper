@@ -6,6 +6,7 @@ import {
 } from 'knap';
 import { htmlFilters } from 'knap/html';
 import { markdown } from './filters/markdown';
+import { paragraph_link } from './filters/paragraph_link';
 
 export interface ClipperTemplateContext {
 	currentUrl?: string;
@@ -22,12 +23,19 @@ const fragmentLinkFilter: TemplateFilter<ClipperTemplateContext> = (value, param
 };
 fragmentLinkFilter.metadata = {};
 
+const paragraphLinkFilter: TemplateFilter<ClipperTemplateContext> = (value, param, filterContext) => {
+	const combinedParam = [param, filterContext?.context?.currentUrl].filter(Boolean).join(':');
+	return paragraph_link(value, combinedParam);
+};
+paragraphLinkFilter.metadata = {};
+
 /** Knap's shared filters plus the browser/Defuddle filters enabled by Clipper. */
 export const clipperFilters: Readonly<FilterRegistry<ClipperTemplateContext>> = Object.freeze({
 	...standardFilters,
 	...htmlFilters,
 	markdown: markdownFilter,
 	fragment_link: fragmentLinkFilter,
+	paragraph_link: paragraphLinkFilter,
 });
 
 const diagnosticFilters = new Proxy(clipperFilters, {
